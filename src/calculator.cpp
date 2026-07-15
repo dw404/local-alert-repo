@@ -20,8 +20,9 @@ int first_even_after_erase(std::vector<int> values) {
     if (it == values.end()) {
         throw std::runtime_error("no even value");
     }
+    int value = *it;
     values.erase(it);
-    return *it;
+    return value;
 }
 
 int* allocate_result(int left, int right) {
