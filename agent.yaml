@@ -1,0 +1,25 @@
+repository:
+  name: local-alert-repo
+  language: cpp
+  base_branch: main
+
+alert_source:
+  type: fixture
+  path: alerts/alerts.yaml
+
+spec:
+  source: spec/alert_rules.md
+  generated_db: build/alert_rules.db
+
+validation:
+  build_command: ["make", "build"]
+  test_command: ["make", "test"]
+  build_timeout: 120
+  test_timeout: 120
+
+policy:
+  dry_run: true
+  allowed_suffixes: [".cpp", ".h"]
+  max_files: 5
+  auto_max_changed_lines: 40
+  hard_max_changed_lines: 200
