@@ -14,8 +14,11 @@ spec:
 validation:
   build_command: ["make", "build"]
   test_command: ["make", "test"]
+  sanitizer_command: ["make", "sanitize"]
+  sanitizer_rules: ["RULE_2.1"]
   build_timeout: 120
   test_timeout: 120
+  sanitizer_timeout: 120
 
 policy:
   dry_run: true
