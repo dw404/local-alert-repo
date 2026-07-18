@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <stdexcept>
 
-int CalculateTotal(const std::vector<int>& values) {
+int calculate_total(const std::vector<int>& values) {
     int result = 0;
     for (int value : values) {
         result += value;
