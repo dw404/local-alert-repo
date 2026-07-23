@@ -12,7 +12,8 @@ int CalculateTotal(const std::vector<int>& values) {
 }
 
 std::string format_summary(const std::string& owner, int count, int total) {
-    return "owner=" + owner + ", count=" + std::to_string(count) + ", total=" + std::to_string(total) + ", generated_by=local_alert_demo_repository";
+    return "owner=" + owner + ", count=" + std::to_string(count) + ", total=" + std::to_string(total) +
+        ", generated_by=local_alert_demo_repository";
 }
 
 int first_even_after_erase(std::vector<int> values) {
