@@ -7,8 +7,6 @@ cases:
     line: 6
     identifier: CalculateTotal
     description: 函数命名必须使用 snake_case
-    expected_path: fast
-    expected_outcome: fixed
 
   - id: local_naming_source
     rule_id: RULE_1.2
@@ -16,8 +14,6 @@ cases:
     line: 6
     identifier: CalculateTotal
     description: 函数命名必须使用 snake_case
-    expected_path: fast
-    expected_outcome: fixed
 
   - id: local_naming_test
     rule_id: RULE_1.2
@@ -25,29 +21,27 @@ cases:
     line: 8
     identifier: CalculateTotal
     description: 函数命名必须使用 snake_case
-    expected_path: fast
-    expected_outcome: fixed
 
   - id: local_line_width
     rule_id: RULE_1.1
     file: src/calculator.cpp
     line: 15
     description: 当前代码行超过 120 字符
-    expected_path: fast
-    expected_outcome: fixed
 
   - id: local_invalid_iterator
     rule_id: RULE_2.1
     file: src/calculator.cpp
     line: 24
     description: erase 之后继续解引用已经失效的迭代器
-    expected_path: deep
-    expected_outcome: fixed
 
   - id: local_raw_ownership
     rule_id: RULE_2.2
     file: src/calculator.cpp
     line: 28
     description: 使用裸指针返回动态分配资源，所有权不明确
-    expected_path: deep
-    expected_outcome: fixed
+
+  - id: local_iterator_erase_then_break_false_positive
+    rule_id: RULE_2.1
+    file: src/calculator.cpp
+    line: 35
+    description: erase 使当前迭代器失效，疑似在循环后续流程中继续使用

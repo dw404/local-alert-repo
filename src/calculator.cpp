@@ -28,3 +28,12 @@ int* allocate_result(int left, int right) {
     int* result = new int(left + right);
     return result;
 }
+
+void erase_three_and_stop(std::vector<int>& values) {
+    for (auto it = values.begin(); it != values.end(); ++it) {
+        if (*it == 3) {
+            values.erase(it);
+            break;
+        }
+    }
+}
